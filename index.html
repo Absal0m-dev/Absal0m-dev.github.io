@@ -256,6 +256,18 @@
     box-shadow:0 14px 28px rgba(24,37,64,0.12);
   }
   .card .emoji{font-size:30px;}
+  .card-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    background:linear-gradient(145deg, var(--paper-dim), var(--paper));
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    line-height:1;
+  }
   .card h3{font-size:17px; line-height:1.3;}
   .card .reason{font-size:14px; color:#574f45; flex:1;}
   .card .meta{
@@ -395,22 +407,22 @@
 
 <script>
 const INTERESTS = [
-  {id:'technik', label:'Technik & Gadgets'},
-  {id:'kueche', label:'Küche & Genuss'},
-  {id:'sport', label:'Sport & Fitness'},
-  {id:'lesen', label:'Lesen & Kultur'},
-  {id:'beauty', label:'Beauty & Wellness'},
-  {id:'gaming', label:'Gaming'},
-  {id:'reisen', label:'Reisen & Outdoor'},
-  {id:'garten', label:'Garten & Pflanzen'},
-  {id:'haustier', label:'Haustiere'},
-  {id:'spielzeug', label:'Kinder & Spielzeug'},
-  {id:'mode', label:'Mode & Accessoires'},
-  {id:'musik', label:'Musik & Audio'},
-  {id:'wohnen', label:'Wohnen & Deko'},
-  {id:'auto', label:'Auto & Unterwegs'},
-  {id:'diy', label:'DIY & Kreativ'},
-  {id:'buero', label:'Büro & Schreibtisch'},
+  {id:'technik', label:'Technik & Gadgets', icon:'💻'},
+  {id:'kueche', label:'Küche & Genuss', icon:'🍳'},
+  {id:'sport', label:'Sport & Fitness', icon:'🏋️'},
+  {id:'lesen', label:'Lesen & Kultur', icon:'📚'},
+  {id:'beauty', label:'Beauty & Wellness', icon:'💆'},
+  {id:'gaming', label:'Gaming', icon:'🎮'},
+  {id:'reisen', label:'Reisen & Outdoor', icon:'🧳'},
+  {id:'garten', label:'Garten & Pflanzen', icon:'🌿'},
+  {id:'haustier', label:'Haustiere', icon:'🐾'},
+  {id:'spielzeug', label:'Kinder & Spielzeug', icon:'🧸'},
+  {id:'mode', label:'Mode & Accessoires', icon:'🧣'},
+  {id:'musik', label:'Musik & Audio', icon:'🎵'},
+  {id:'wohnen', label:'Wohnen & Deko', icon:'🛋️'},
+  {id:'auto', label:'Auto & Unterwegs', icon:'🚗'},
+  {id:'diy', label:'DIY & Kreativ', icon:'🎨'},
+  {id:'buero', label:'Büro & Schreibtisch', icon:'🖊️'},
 ];
 
 // price = typical price in EUR (midpoint for filtering), range = display string
@@ -732,14 +744,16 @@ function renderResults(){
   count.textContent = `${matches.length} Idee${matches.length===1?'':'n'}`;
 
   matches.slice(0, 18).forEach(item => {
+    const cat = INTERESTS.find(i=>i.id===item.interest);
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
+      <div class="card-icon">${cat.icon}</div>
       <h3>${item.name}</h3>
       <p class="reason">${item.blurb}</p>
       <div class="meta">
         <span class="price">${item.range}</span>
-        <span>${INTERESTS.find(i=>i.id===item.interest).label}</span>
+        <span>${cat.label}</span>
       </div>
       <a class="shop" href="${amazonLink(item.q)}" target="_blank" rel="nofollow sponsored noopener">Auf Amazon ansehen</a>
     `;
