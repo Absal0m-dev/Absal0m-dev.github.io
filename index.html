@@ -245,10 +245,11 @@
     background:#fff;
     border:1px solid var(--line);
     border-radius:14px;
-    padding:22px;
+    padding:0 0 22px;
     display:flex;
     flex-direction:column;
     gap:12px;
+    overflow:hidden;
     transition:transform .15s ease, box-shadow .15s ease;
   }
   .card:hover{
@@ -256,17 +257,39 @@
     box-shadow:0 14px 28px rgba(24,37,64,0.12);
   }
   .card .emoji{font-size:30px;}
-  .card-icon{
-    width:52px;
-    height:52px;
-    border-radius:14px;
-    background:linear-gradient(145deg, var(--paper-dim), var(--paper));
-    border:1px solid var(--line);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:26px;
-    line-height:1;
+  .card-image{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/10;
+    line-height:0;
+    overflow:hidden;
+    background:var(--paper-dim);
+  }
+  .card-image svg,
+  .card-image img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+  }
+  .photo-credit{
+    position:absolute;
+    right:6px;
+    bottom:6px;
+    background:rgba(20,18,14,0.55);
+    color:#fff;
+    font-size:10px;
+    line-height:1.2;
+    padding:3px 6px;
+    border-radius:6px;
+    max-width:80%;
+  }
+  .card h3,
+  .card .reason,
+  .card .meta,
+  .card a.shop{
+    margin-left:22px;
+    margin-right:22px;
   }
   .card h3{font-size:17px; line-height:1.3;}
   .card .reason{font-size:14px; color:#574f45; flex:1;}
@@ -743,12 +766,347 @@ function renderPills(){
   });
 }
 
+function hashStr(str){
+  let h = 2166136261;
+  for(let i=0;i<str.length;i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const CAT_HUES = {
+  technik:210, kueche:28, sport:150, lesen:265, beauty:330, gaming:280,
+  reisen:195, garten:95, haustier:35, spielzeug:10, mode:320, musik:245,
+  wohnen:40, auto:220, diy:170, buero:200
+};
+
+// --- Echte Produktfotos (CC-lizenziert via Openverse, läuft im Browser des Besuchers) ---
+const QUERY_EN = {
+  'aquarellfarben set hochwertig': 'watercolor paint set',
+  'aroma diffuser ätherische öle': 'essential oil diffuser',
+  'augenmaske wärme kälte': 'heat cold eye mask',
+  'auto mülleimer klein': 'small car trash bin',
+  'automatischer futterspender haustier': 'automatic pet feeder',
+  'autopflege reinigungsset mikrofaser': 'car cleaning microfiber kit',
+  'autowerkzeugset kompakt': 'compact car tool kit',
+  'badezusatz geschenkset': 'bath soak gift set',
+  'bastelset kinder kreativ': 'kids craft set',
+  'bewegungsspiel kinder drinnen': 'indoor kids active game',
+  'bilderrahmen set verschiedene größen': 'picture frame set',
+  'bluetooth mini verstärker': 'mini bluetooth amplifier',
+  'bluetooth schlüsselfinder tracker': 'bluetooth key finder tracker',
+  'brotbackautomat kompakt': 'compact bread maker',
+  'buchgutschein': 'book gift card',
+  'buchhülle schutzcover': 'book cover sleeve',
+  'buchstütze design metall': 'metal bookend',
+  'controller ladestation dual': 'dual controller charging dock',
+  'dashcam einsteiger': 'dash cam',
+  'dekokissen spruch': 'decorative quote pillow',
+  'diamond painting set': 'diamond painting kit',
+  'digitale gepäckwaage': 'digital luggage scale',
+  'digitaler bilderrahmen wlan': 'wifi digital photo frame',
+  'duftkerze design geschenk': 'scented candle gift',
+  'duftkerzen set geschenk': 'scented candle set',
+  'e-reader einsteiger': 'e-reader',
+  'eiskratzer handschuh': 'ice scraper glove',
+  'elektrische gesichtsreinigungsbürste': 'facial cleansing brush',
+  'elektrische gewürzmühle set': 'electric spice grinder set',
+  'erlebnisgutschein ausflug': 'experience gift voucher',
+  'experimentierkasten kinder': 'kids science kit',
+  'faltbare yogamatte reise': 'foldable travel yoga mat',
+  'faltbarer rucksack reise leicht': 'foldable travel backpack',
+  'faszienrolle training': 'foam roller',
+  'fitness tracker einsteiger': 'fitness tracker',
+  'füller geschenkset hochwertig': 'fountain pen gift set',
+  'füllfederhalter einsteiger': 'fountain pen',
+  'gaming headset einsteiger': 'gaming headset',
+  'gaming mauspad xxl': 'xxl gaming mouse pad',
+  'gaming stuhl kissen set': 'gaming chair cushion set',
+  'gaming tastatur einsteiger': 'gaming keyboard',
+  'garderobenhaken design': 'designer coat hook',
+  'gartenbuch pflanzideen': 'gardening book',
+  'gartenhandschuhe leder': 'leather gardening gloves',
+  'gartenschere hochwertig': 'garden pruning shears',
+  'gefütterte handschuhe winter': 'lined winter gloves',
+  'geldbörse leder': 'leather wallet',
+  'gesichtsroller jade geschenk': 'jade facial roller',
+  'gewürzset holzregal geschenkset': 'spice rack gift set',
+  'gitarrenstimmgerät kompakt': 'guitar tuner',
+  'gusseiserne mini pfanne': 'mini cast iron skillet',
+  'guthabenkarte playstation xbox steam': 'gaming gift card',
+  'guthabenkarte spiele store': 'game store gift card',
+  'haarstyling set reise kompakt': 'travel hair styling set',
+  'handcreme geschenkset': 'hand cream gift set',
+  'handfilter kaffeeset starter': 'pour over coffee starter set',
+  'handyhalterung auto': 'car phone mount',
+  'hochbeet starterset klein': 'small raised garden bed kit',
+  'hochwertige hundeleine verstellbar': 'adjustable dog leash',
+  'hundedecke auto transport': 'dog car travel blanket',
+  'hundepullover winter': 'dog winter sweater',
+  'hunderucksack tragetasche ausflug': 'dog carrier backpack',
+  'hochwertiges kochmesser': 'chef knife',
+  'hochwertiges notizbuch leinen': 'linen notebook',
+  'hochwertiges notizbuch liniert': 'lined notebook',
+  'hochwertiges plüschtier kinder': 'plush toy',
+  'holzpuzzle kinder hochwertig': 'wooden puzzle',
+  'holzschnitzset einsteiger': 'wood carving set',
+  'hörbuch geschenkkarte': 'audiobook gift card',
+  'insektenhotel kompakt': 'insect hotel',
+  'interaktives katzenspielzeug': 'interactive cat toy',
+  'isolierflasche edelstahl auslaufsicher': 'stainless steel insulated bottle',
+  'kabel organizer set': 'cable organizer set',
+  'kabellose ladestation 3 in 1': '3 in 1 wireless charging station',
+  'kalligraphie set anfänger': 'calligraphy set',
+  'kaschmir schal': 'cashmere scarf',
+  'katzenbaum kompakt klein': 'small cat tree',
+  'katzengras set': 'cat grass set',
+  'keramik vase handgefertigt': 'handmade ceramic vase',
+  'kerzen gießset diy': 'candle making kit',
+  'kfz ladegerät mehrere usb': 'multi usb car charger',
+  'kinder lernuhr spiel': 'kids learning clock toy',
+  'kinderbuch mit audiofunktion': 'children audio book',
+  'kinderkopfhörer lautstärkebegrenzt': 'kids volume limited headphones',
+  'klimmzugstange tür': 'doorway pull up bar',
+  'kofferraum organizer auto': 'car trunk organizer',
+  'kompakter bluetooth lautsprecher': 'compact bluetooth speaker',
+  'kopfhörerständer design': 'headphone stand',
+  'kosmetikspiegel beleuchtet': 'lighted makeup mirror',
+  'kräutergarten set fensterbank': 'windowsill herb garden kit',
+  'kugelschreiber set hochwertig': 'premium ballpoint pen set',
+  'kulturtasche reise hängend': 'hanging travel toiletry bag',
+  'kuscheldecke weich xxl': 'soft oversized blanket',
+  'laptop ständer verstellbar': 'adjustable laptop stand',
+  'lauf armband handy': 'running phone armband',
+  'leckerli automat kamera haustier': 'pet treat camera dispenser',
+  'led lichterkette innen deko': 'indoor led string lights',
+  'lederarmband herren damen schlicht': 'leather bracelet',
+  'ledergürtel hochwertig': 'leather belt',
+  'leselampe klemme dimmbar': 'dimmable clip reading lamp',
+  'lesezeichen set metall geschenk': 'metal bookmark set',
+  'literatur magazin abo geschenk': 'magazine subscription gift',
+  'magnetische bauklötze set kinder': 'magnetic building blocks set',
+  'makramee set anfänger': 'macrame kit',
+  'massagepistole kompakt': 'massage gun',
+  'mauspad handgelenkstütze ergonomisch': 'ergonomic wrist rest mouse pad',
+  'mikroskop set kinder': 'kids microscope set',
+  'milchaufschäumer elektrisch': 'electric milk frother',
+  'mini beamer tragbar': 'portable mini projector',
+  'modellbausatz holz schiff': 'wooden ship model kit',
+  'monitorleuchte blendfrei': 'glare free monitor light',
+  'monitorständer holz': 'wooden monitor stand',
+  'mundharmonika einsteiger': 'harmonica',
+  'musik streaming gutschein': 'music streaming gift card',
+  'mückenschutz set reise': 'travel mosquito protection set',
+  'nagelpflegeset hochwertig': 'manicure set',
+  'naturkosmetik pflegeset geschenk': 'natural skincare gift set',
+  'notenständer klappbar': 'foldable music stand',
+  'nudelmaschine manuell': 'manual pasta maker',
+  'nähset komplett': 'sewing kit',
+  'olivenöl geschenkset premium': 'olive oil gift set',
+  'orthopädisches hundebett': 'orthopedic dog bed',
+  'over ear kopfhörer einsteiger': 'over ear headphones',
+  'packwürfel set reise': 'travel packing cubes',
+  'parfum probierset miniaturen': 'perfume sample set',
+  'percussion shaker set': 'percussion shaker set',
+  'personalisiertes halsband haustier': 'personalized pet collar',
+  'pflanzenlampe led drinnen': 'indoor led grow light',
+  'pflanzentopf büro klein': 'small office plant pot',
+  'plattenspieler einsteiger': 'record player',
+  'plattenspieler reinigungsset': 'vinyl record cleaning kit',
+  'powerbank schnellladung kompakt': 'fast charging power bank',
+  'pulsuhr einsteiger': 'heart rate watch',
+  'raclette set für zwei personen': 'raclette set for two',
+  'regenmesser dekorativ garten': 'decorative garden rain gauge',
+  'regenschirm windfest': 'windproof umbrella',
+  'reifendruckmesser digital': 'digital tire pressure gauge',
+  'reise nackenkissen ergonomisch': 'ergonomic travel neck pillow',
+  'reise nähset kompakt': 'compact travel sewing kit',
+  'reisehandtuch schnelltrocknend': 'quick dry travel towel',
+  'reisetagebuch hochwertig': 'travel journal',
+  'retro mini konsole': 'retro mini game console',
+  'rgb lichtleiste gaming setup': 'rgb led light bar gaming',
+  'rollenspiel set kinder': 'kids role play set',
+  'sammelkarten booster set': 'trading card booster pack',
+  'schlafkopfhörer hörbuch': 'sleep headphones',
+  'schmuck organizer kompakt': 'compact jewelry organizer',
+  'schneidebrett personalisiert holz': 'personalized wooden cutting board',
+  'schreibtisch organizer': 'desk organizer',
+  'scrapbooking set': 'scrapbooking kit',
+  'seidentuch damen': 'silk scarf',
+  'seifen gießset diy': 'soap making kit',
+  'sitzheizung nachrüstbar': 'car seat heater',
+  'smart diffuser lautsprecher': 'smart speaker diffuser',
+  'smarte led lichterkette app': 'smart app led string lights',
+  'smarte steckdose 2er set': 'smart plug set',
+  'smartwatch einsteiger': 'smartwatch',
+  'socken abo geschenk': 'sock subscription gift',
+  'solarleuchten garten set': 'solar garden lights set',
+  'songtext bild rahmen personalisiert': 'personalized song lyric frame',
+  'sonnenbrille klassisch unisex': 'classic unisex sunglasses',
+  'sous vide stick einsteiger': 'sous vide stick',
+  'sporttasche geräumig': 'spacious gym bag',
+  'springseil mit zähler': 'jump rope with counter',
+  'sprühflasche pflanzen design': 'plant mister spray bottle',
+  'standfuß controller headset': 'controller headset stand',
+  'stapelspielzeug kleinkind': 'toddler stacking toy',
+  'starthilfekabel hochwertig': 'jumper cables',
+  'statement ohrringe': 'statement earrings',
+  'strickset anfänger geschenk': 'knitting kit',
+  'teelichthalter set': 'tea light holder set',
+  'terminplaner buch kalender': 'planner notebook calendar',
+  'thermosbecher büro': 'thermal travel mug',
+  'tischläufer hochwertig': 'table runner',
+  'tragbarer luftkompressor auto': 'portable car air compressor',
+  'trainingshandschuhe fitness': 'fitness training gloves',
+  'töpferset für zuhause': 'pottery kit',
+  'ukulele einsteiger': 'ukulele',
+  'universal reiseadapter': 'universal travel adapter',
+  'usb-c hub multiport': 'usb-c hub',
+  'vinyl schallplatte klassiker': 'vinyl record',
+  'vogelhaus garten balkon': 'garden birdhouse',
+  'wanduhr modern design': 'modern wall clock',
+  'wasserdichte handyhülle strand': 'waterproof phone pouch',
+  'webcam autofokus full hd': 'full hd webcam',
+  'wellness gutschein spa': 'spa gift voucher',
+  'whiteboard klein büro': 'small whiteboard',
+  'widerstandsbänder set fitness': 'resistance bands set',
+  'wollmütze hochwertig': 'wool beanie',
+  'zimmerpflanze mit übertopf geschenk': 'houseplant with pot',
+  'zitate box literatur geschenk': 'literary quote card box'
+};
+
+const CAT_EN = {
+  technik:'electronics gadget', kueche:'kitchen', sport:'fitness sport', lesen:'book reading',
+  beauty:'beauty cosmetics', gaming:'video game', reisen:'travel', garten:'garden',
+  haustier:'pet', spielzeug:'toy', mode:'fashion accessory', musik:'music instrument',
+  wohnen:'home decor', auto:'car accessory', diy:'diy craft', buero:'office desk'
+};
+
+const VARIANT_SUFFIXES = VARIANTS.map(v => v.qSuffix).filter(Boolean)
+  .sort((a,b) => b.length - a.length);
+
+function baseQuery(q){
+  for(const suf of VARIANT_SUFFIXES){
+    if(q.endsWith(' ' + suf)) return q.slice(0, q.length - suf.length - 1);
+  }
+  return q;
+}
+
+function englishQuery(item, cat){
+  const base = baseQuery(item.q);
+  return QUERY_EN[base] || CAT_EN[item.interest] || cat.label;
+}
+
+const PHOTO_CACHE_KEY = 'gk_photo_cache_v1';
+let photoCache = {};
+try { photoCache = JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY)) || {}; } catch(e){ photoCache = {}; }
+function savePhotoCache(){
+  try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache)); } catch(e){}
+}
+
+async function fetchProductPhoto(query){
+  if (Object.prototype.hasOwnProperty.call(photoCache, query)) return photoCache[query];
+  try {
+    const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=1&license_type=commercial&mature=false`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error('status ' + res.status);
+    const data = await res.json();
+    const r = data && data.results && data.results[0];
+    if(!r){
+      photoCache[query] = null;
+      savePhotoCache();
+      return null;
+    }
+    const license = (r.license || '').toUpperCase();
+    const info = {
+      url: r.thumbnail || r.url,
+      credit: r.creator || null,
+      license: license,
+      needsAttribution: !['CC0','PDM'].includes(license)
+    };
+    photoCache[query] = info;
+    savePhotoCache();
+    return info;
+  } catch(e){
+    return null; // kein Treffer/Netzwerkfehler -> generiertes Bild bleibt stehen
+  }
+}
+
+function attachRealPhoto(card, item, cat){
+  const query = englishQuery(item, cat);
+  fetchProductPhoto(query).then(info => {
+    if(!info || !info.url) return;
+    const box = card.querySelector('.card-image');
+    if(!box) return;
+    const img = new Image();
+    img.loading = 'lazy';
+    img.alt = item.name;
+    img.onload = () => {
+      box.innerHTML = '';
+      box.appendChild(img);
+      if(info.needsAttribution && info.credit){
+        const credit = document.createElement('div');
+        credit.className = 'photo-credit';
+        credit.textContent = `Foto: ${info.credit} (${info.license})`;
+        box.appendChild(credit);
+      }
+    };
+    img.src = info.url;
+  });
+}
+
+
+function itemImageSVG(item, cat){
+  const seed = hashStr(item.name + item.interest);
+  const rnd = mulberry32(seed);
+  const hue = CAT_HUES[item.interest] ?? 210;
+  const hue2 = (hue + 20 + rnd()*20) % 360;
+  const satA = 55 + rnd()*15, satB = 45 + rnd()*15;
+  const lightA = 50 + rnd()*10, lightB = 30 + rnd()*12;
+  const angle = Math.floor(rnd()*360);
+
+  let shapes = '';
+  const shapeCount = 3 + Math.floor(rnd()*3);
+  for(let s=0; s<shapeCount; s++){
+    const cx = (rnd()*120).toFixed(1);
+    const cy = (rnd()*120).toFixed(1);
+    const r = (10 + rnd()*26).toFixed(1);
+    const op = (0.08 + rnd()*0.14).toFixed(2);
+    shapes += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255,255,255,${op})"/>`;
+  }
+
+  const rot = Math.floor(rnd()*14 - 7);
+  const gradId = 'g' + seed;
+
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${cat.label}">
+    <defs>
+      <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(${angle} 0.5 0.5)">
+        <stop offset="0%" stop-color="hsl(${hue.toFixed(0)},${satA.toFixed(0)}%,${lightA.toFixed(0)}%)"/>
+        <stop offset="100%" stop-color="hsl(${hue2.toFixed(0)},${satB.toFixed(0)}%,${lightB.toFixed(0)}%)"/>
+      </linearGradient>
+    </defs>
+    <rect width="120" height="120" fill="url(#${gradId})"/>
+    ${shapes}
+    <text x="60" y="68" font-size="46" text-anchor="middle" transform="rotate(${rot} 60 60)">${cat.icon}</text>
+  </svg>`;
+}
+
 function renderCard(item){
   const cat = INTERESTS.find(i=>i.id===item.interest);
   const card = document.createElement('div');
   card.className = 'card';
   card.innerHTML = `
-    <div class="card-icon">${cat.icon}</div>
+    <div class="card-image">${itemImageSVG(item, cat)}</div>
     <h3>${item.name}</h3>
     <p class="reason">${item.blurb}</p>
     <div class="meta">
@@ -757,6 +1115,7 @@ function renderCard(item){
     </div>
     <a class="shop" href="${amazonLink(item.q)}" target="_blank" rel="nofollow sponsored noopener">Auf Amazon ansehen</a>
   `;
+  attachRealPhoto(card, item, cat);
   return card;
 }
 
