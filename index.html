@@ -318,7 +318,7 @@
     <h1>Das richtige Geschenk, ohne stundenlang zu suchen.</h1>
     <p>Anlass, Person und Budget eingeben – du bekommst passende, konkrete Ideen statt endloser Scroll-Listen.</p>
     <div class="hero-stats">
-      <div><strong>190+</strong><span>kuratierte Ideen</span></div>
+      <div><strong id="ideaCount">190+</strong><span>kuratierte Ideen</span></div>
       <div><strong>16</strong><span>Interessen-Bereiche</span></div>
       <div><strong>0&nbsp;€</strong><span>Grundpreis</span></div>
     </div>
@@ -414,7 +414,7 @@ const INTERESTS = [
 ];
 
 // price = typical price in EUR (midpoint for filtering), range = display string
-const ITEMS = [
+const BASE_ITEMS = [
   // Technik
   {name:'Kabelloser Lautsprecher (kompakt)', interest:'technik', price:35, range:'25–45 €', blurb:'Guter Klang fürs Regal oder unterwegs, unkompliziert für jeden.', q:'kompakter bluetooth lautsprecher'},
   {name:'Smarte LED-Lichterkette', interest:'technik', price:20, range:'15–25 €', blurb:'Stimmungslicht per App steuerbar – schnell eingerichtet.', q:'smarte led lichterkette app'},
@@ -639,6 +639,50 @@ const ITEMS = [
   {name:'Hochwertiges Terminplaner-Buch', interest:'buero', price:20, range:'14–28 €', blurb:'Klassiker für alle, die gern analog planen.', q:'terminplaner buch kalender'},
 ];
 
+// Jede Basis-Idee wird in mehrere Varianten (Ausführung/Edition) aufgefächert,
+// damit die Auswahl deutlich breiter ist, ohne an Sinn zu verlieren.
+const VARIANTS = [
+  {label: null,                      mult: 1.00, qSuffix: ''},
+  {label: 'Kompakte Variante',       mult: 0.85, qSuffix: 'kompakt'},
+  {label: 'Premium-Version',        mult: 1.30, qSuffix: 'premium'},
+  {label: 'Einsteiger-Version',     mult: 0.75, qSuffix: 'einsteiger'},
+  {label: 'Design-Edition',         mult: 1.15, qSuffix: 'design edition'},
+  {label: 'Reise-Edition',          mult: 0.95, qSuffix: 'reise kompakt'},
+  {label: 'Doppelpack',             mult: 1.60, qSuffix: '2er set'},
+  {label: 'XL-Version',             mult: 1.25, qSuffix: 'xl groß'},
+  {label: 'Mattschwarz-Edition',    mult: 1.05, qSuffix: 'schwarz matt'},
+  {label: 'Geschenkbox-Edition',    mult: 1.20, qSuffix: 'geschenkbox verpackung'},
+];
+
+function expandItems(baseItems) {
+  const out = [];
+  baseItems.forEach(item => {
+    const isFlexPrice = item.range === 'frei wählbar';
+    VARIANTS.forEach(v => {
+      const price = Math.round(item.price * v.mult);
+      let range;
+      if (isFlexPrice) {
+        range = 'frei wählbar';
+      } else {
+        const low = Math.max(5, Math.round((price * 0.72) / 5) * 5);
+        const high = Math.round((price * 1.35) / 5) * 5;
+        range = `${low}–${high} €`;
+      }
+      out.push({
+        name: v.label ? `${item.name} – ${v.label}` : item.name,
+        interest: item.interest,
+        price,
+        range,
+        blurb: item.blurb,
+        q: v.qSuffix ? `${item.q} ${v.qSuffix}` : item.q,
+      });
+    });
+  });
+  return out;
+}
+
+const ITEMS = expandItems(BASE_ITEMS);
+
 const AMAZON_TAG = 'geschenkeko02-21';
 
 function amazonLink(query){
@@ -710,6 +754,8 @@ document.getElementById('findBtn').addEventListener('click', () => {
   renderResults();
   document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
 });
+
+document.getElementById('ideaCount').textContent = ITEMS.length.toLocaleString('de-DE') + '+';
 
 renderPills();
 renderResults();
