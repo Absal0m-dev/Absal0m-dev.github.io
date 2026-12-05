@@ -298,6 +298,24 @@
     transition:background .15s ease;
   }
   .card a.shop:hover{background:var(--amber);}
+  .more-wrap{
+    display:flex;
+    justify-content:center;
+    margin-top:32px;
+  }
+  .btn-more{
+    background:#fff;
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:14px 28px;
+    border-radius:10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .btn-more:hover{border-color:var(--amber-deep); background:var(--paper-dim);}
   .empty{
     padding:48px 20px;
     text-align:center;
@@ -701,7 +719,8 @@ function amazonLink(query){
   return `https://www.amazon.de/s?k=${encodeURIComponent(query)}&tag=${AMAZON_TAG}`;
 }
 
-const state = { interests: new Set() };
+const state = { interests: new Set(), currentMatches: [], shown: 0 };
+const PAGE_SIZE = 24;
 
 function renderPills(){
   const wrap = document.getElementById('interestPills');
@@ -724,6 +743,56 @@ function renderPills(){
   });
 }
 
+function renderCard(item){
+  const cat = INTERESTS.find(i=>i.id===item.interest);
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-icon">${cat.icon}</div>
+    <h3>${item.name}</h3>
+    <p class="reason">${item.blurb}</p>
+    <div class="meta">
+      <span class="price">${item.range}</span>
+      <span>${cat.label}</span>
+    </div>
+    <a class="shop" href="${amazonLink(item.q)}" target="_blank" rel="nofollow sponsored noopener">Auf Amazon ansehen</a>
+  `;
+  return card;
+}
+
+function renderMoreButton(){
+  let btnWrap = document.getElementById('moreWrap');
+  if (btnWrap) btnWrap.remove();
+
+  if (state.shown >= state.currentMatches.length) return;
+
+  btnWrap = document.createElement('div');
+  btnWrap.id = 'moreWrap';
+  btnWrap.className = 'more-wrap';
+  const remaining = state.currentMatches.length - state.shown;
+  btnWrap.innerHTML = `<button class="btn-more" id="loadMoreBtn">Weitere Ideen anzeigen (${remaining} übrig)</button>`;
+  document.getElementById('results').appendChild(btnWrap);
+
+  document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    const grid = document.getElementById('grid');
+    const next = state.currentMatches.slice(state.shown, state.shown + PAGE_SIZE);
+    next.forEach(item => grid.appendChild(renderCard(item)));
+    state.shown += next.length;
+    updateCountLabel();
+    renderMoreButton();
+  });
+}
+
+function updateCountLabel(){
+  const count = document.getElementById('resultsCount');
+  const total = state.currentMatches.length;
+  if (state.shown >= total) {
+    count.textContent = `${total} Idee${total===1?'':'n'}`;
+  } else {
+    count.textContent = `Zeige ${state.shown} von ${total} Ideen`;
+  }
+}
+
 function renderResults(){
   const budget = parseInt(document.getElementById('budget').value, 10);
   const chosen = state.interests.size ? state.interests : new Set(INTERESTS.map(i=>i.id));
@@ -731,9 +800,14 @@ function renderResults(){
   const matches = ITEMS.filter(item => chosen.has(item.interest) && item.price <= budget + 10);
   matches.sort((a,b) => Math.abs(a.price-budget) - Math.abs(b.price-budget));
 
+  state.currentMatches = matches;
+  state.shown = 0;
+
   const grid = document.getElementById('grid');
   const count = document.getElementById('resultsCount');
   grid.innerHTML = '';
+  const oldMore = document.getElementById('moreWrap');
+  if (oldMore) oldMore.remove();
 
   if(!matches.length){
     grid.innerHTML = '<div class="empty">Keine Treffer in diesem Budget. Versuch, das Budget zu erhöhen oder eine weitere Interesse hinzuzufügen.</div>';
@@ -741,24 +815,12 @@ function renderResults(){
     return;
   }
 
-  count.textContent = `${matches.length} Idee${matches.length===1?'':'n'}`;
+  const firstBatch = matches.slice(0, PAGE_SIZE);
+  firstBatch.forEach(item => grid.appendChild(renderCard(item)));
+  state.shown = firstBatch.length;
 
-  matches.slice(0, 18).forEach(item => {
-    const cat = INTERESTS.find(i=>i.id===item.interest);
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-icon">${cat.icon}</div>
-      <h3>${item.name}</h3>
-      <p class="reason">${item.blurb}</p>
-      <div class="meta">
-        <span class="price">${item.range}</span>
-        <span>${cat.label}</span>
-      </div>
-      <a class="shop" href="${amazonLink(item.q)}" target="_blank" rel="nofollow sponsored noopener">Auf Amazon ansehen</a>
-    `;
-    grid.appendChild(card);
-  });
+  updateCountLabel();
+  renderMoreButton();
 }
 
 document.getElementById('budget').addEventListener('input', (e) => {
