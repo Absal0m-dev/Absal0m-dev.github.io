@@ -318,8 +318,8 @@
     <h1>Das richtige Geschenk, ohne stundenlang zu suchen.</h1>
     <p>Anlass, Person und Budget eingeben – du bekommst passende, konkrete Ideen statt endloser Scroll-Listen.</p>
     <div class="hero-stats">
-      <div><strong>60+</strong><span>kuratierte Ideen</span></div>
-      <div><strong>10</strong><span>Interessen-Bereiche</span></div>
+      <div><strong>190+</strong><span>kuratierte Ideen</span></div>
+      <div><strong>16</strong><span>Interessen-Bereiche</span></div>
       <div><strong>0&nbsp;€</strong><span>Grundpreis</span></div>
     </div>
     <button id="shareBtn" class="share-btn">Seite weiterempfehlen</button>
@@ -405,6 +405,12 @@ const INTERESTS = [
   {id:'garten', label:'Garten & Pflanzen'},
   {id:'haustier', label:'Haustiere'},
   {id:'spielzeug', label:'Kinder & Spielzeug'},
+  {id:'mode', label:'Mode & Accessoires'},
+  {id:'musik', label:'Musik & Audio'},
+  {id:'wohnen', label:'Wohnen & Deko'},
+  {id:'auto', label:'Auto & Unterwegs'},
+  {id:'diy', label:'DIY & Kreativ'},
+  {id:'buero', label:'Büro & Schreibtisch'},
 ];
 
 // price = typical price in EUR (midpoint for filtering), range = display string
@@ -416,6 +422,12 @@ const ITEMS = [
   {name:'Over-Ear Kopfhörer, Einsteigerklasse', interest:'technik', price:60, range:'45–80 €', blurb:'Solider Klang für Musik, Podcasts und Homeoffice-Calls.', q:'over ear kopfhörer einsteiger'},
   {name:'Smarte Steckdose (2er-Set)', interest:'technik', price:24, range:'18–30 €', blurb:'Kleiner Einstieg ins Smart Home, sofort einsatzbereit.', q:'smarte steckdose 2er set'},
   {name:'Digitaler Bilderrahmen', interest:'technik', price:70, range:'55–95 €', blurb:'Zeigt Fotos per App – ein Geschenk, das Erinnerungen teilt.', q:'digitaler bilderrahmen wlan'},
+  {name:'Kabellose Ladestation (3-in-1)', interest:'technik', price:40, range:'30–55 €', blurb:'Lädt Handy, Kopfhörer und Smartwatch gleichzeitig.', q:'kabellose ladestation 3 in 1'},
+  {name:'Bluetooth-Tracker (Schlüsselfinder)', interest:'technik', price:25, range:'18–32 €', blurb:'Nie wieder Schlüssel oder Tasche verlegen.', q:'bluetooth schlüsselfinder tracker'},
+  {name:'Webcam mit Autofokus', interest:'technik', price:45, range:'35–60 €', blurb:'Für bessere Videocalls im Homeoffice.', q:'webcam autofokus full hd'},
+  {name:'Tragbarer Mini-Beamer', interest:'technik', price:90, range:'70–120 €', blurb:'Heimkino-Feeling für spontane Filmabende.', q:'mini beamer tragbar'},
+  {name:'Smartwatch, Einsteigermodell', interest:'technik', price:75, range:'55–100 €', blurb:'Fitness- und Benachrichtigungs-Tracking am Handgelenk.', q:'smartwatch einsteiger'},
+  {name:'USB-C-Hub, multifunktional', interest:'technik', price:30, range:'22–40 €', blurb:'Praktische Erweiterung für Laptop-Nutzer.', q:'usb-c hub multiport'},
 
   // Küche
   {name:'Gewürzset mit Holzregal', interest:'kueche', price:30, range:'20–40 €', blurb:'Für alle, die gern kochen und experimentieren.', q:'gewürzset holzregal geschenkset'},
@@ -424,6 +436,12 @@ const ITEMS = [
   {name:'Hochwertiges Olivenöl-Set', interest:'kueche', price:26, range:'18–35 €', blurb:'Kleines Luxusgeschenk für Genießer.', q:'olivenöl geschenkset premium'},
   {name:'Automatischer Milchaufschäumer', interest:'kueche', price:32, range:'25–45 €', blurb:'Café-Gefühl für zu Hause, einfache Bedienung.', q:'milchaufschäumer elektrisch'},
   {name:'Raclette/Fondue-Set für zwei', interest:'kueche', price:45, range:'35–60 €', blurb:'Macht aus einem Abend ein kleines Ereignis.', q:'raclette set für zwei personen'},
+  {name:'Elektrische Gewürzmühlen im Set', interest:'kueche', price:28, range:'20–38 €', blurb:'Frisch gemahlene Gewürze direkt am Tisch.', q:'elektrische gewürzmühle set'},
+  {name:'Sous-Vide-Stick, Einsteigermodell', interest:'kueche', price:55, range:'40–75 €', blurb:'Für alle, die gern mit Präzision kochen.', q:'sous vide stick einsteiger'},
+  {name:'Schneidebrett mit Gravur-Option', interest:'kueche', price:32, range:'22–45 €', blurb:'Persönliche Note für die Küche.', q:'schneidebrett personalisiert holz'},
+  {name:'Nudelmaschine, manuell', interest:'kueche', price:38, range:'28–50 €', blurb:'Für frische Pasta ganz ohne Fertigprodukte.', q:'nudelmaschine manuell'},
+  {name:'Hochwertiges Kochmesser', interest:'kueche', price:45, range:'30–65 €', blurb:'Ein Werkzeug, das jeder Hobbykoch zu schätzen weiß.', q:'hochwertiges kochmesser'},
+  {name:'Brotbackautomat, kompakt', interest:'kueche', price:65, range:'50–85 €', blurb:'Frisches Brot ohne großen Aufwand.', q:'brotbackautomat kompakt'},
 
   // Sport
   {name:'Faltbare Yogamatte', interest:'sport', price:28, range:'20–35 €', blurb:'Leicht, platzsparend, ideal für Zuhause und unterwegs.', q:'faltbare yogamatte reise'},
@@ -431,6 +449,13 @@ const ITEMS = [
   {name:'Fitness-Tracker, Einsteigermodell', interest:'sport', price:55, range:'40–70 €', blurb:'Schritte, Puls, Schlaf – motivierender Alltagsbegleiter.', q:'fitness tracker einsteiger'},
   {name:'Isolierflasche, auslaufsicher', interest:'sport', price:24, range:'18–30 €', blurb:'Hält Getränke stunden­lang warm oder kalt.', q:'isolierflasche edelstahl auslaufsicher'},
   {name:'Faszienrolle', interest:'sport', price:20, range:'15–28 €', blurb:'Für Regeneration nach dem Training – unterschätztes Alltagsgeschenk.', q:'faszienrolle training'},
+  {name:'Springseil mit Zähler', interest:'sport', price:18, range:'12–25 €', blurb:'Kompaktes Cardio-Training für zu Hause.', q:'springseil mit zähler'},
+  {name:'Trainingshandschuhe', interest:'sport', price:20, range:'14–28 €', blurb:'Schutz und Grip beim Krafttraining.', q:'trainingshandschuhe fitness'},
+  {name:'Lauf-Armband fürs Handy', interest:'sport', price:16, range:'10–22 €', blurb:'Praktisch für Jogger, die unterwegs Musik hören.', q:'lauf armband handy'},
+  {name:'Klimmzugstange für die Tür', interest:'sport', price:30, range:'22–40 €', blurb:'Platzsparendes Homegym-Element.', q:'klimmzugstange tür'},
+  {name:'Massagepistole, kompakt', interest:'sport', price:65, range:'45–90 €', blurb:'Beliebtes Gerät zur Regeneration nach dem Sport.', q:'massagepistole kompakt'},
+  {name:'Sporttasche, geräumig', interest:'sport', price:35, range:'25–48 €', blurb:'Praktisch für Fitnessstudio oder Wochenendtrips.', q:'sporttasche geräumig'},
+  {name:'Pulsuhr, Einsteigermodell', interest:'sport', price:50, range:'35–70 €', blurb:'Für alle, die ihr Training genauer verfolgen wollen.', q:'pulsuhr einsteiger'},
 
   // Lesen
   {name:'Lese-Lampe mit Klemme', interest:'lesen', price:18, range:'12–25 €', blurb:'Stört den Partner nicht und macht Abende gemütlicher.', q:'leselampe klemme dimmbar'},
@@ -438,6 +463,13 @@ const ITEMS = [
   {name:'Hochwertiges Lesezeichen-Set', interest:'lesen', price:12, range:'8–16 €', blurb:'Kleine Aufmerksamkeit mit großem Charme.', q:'lesezeichen set metall geschenk'},
   {name:'Notizbuch, hochwertiges Papier', interest:'lesen', price:16, range:'10–22 €', blurb:'Für Vielschreiber und Tagebuch-Fans.', q:'hochwertiges notizbuch leinen'},
   {name:'Hörbuch-Guthaben / Abo', interest:'lesen', price:20, range:'15–25 €', blurb:'Für alle, die lieber unterwegs hören als lesen.', q:'hörbuch geschenkkarte'},
+  {name:'Buchstütze, Design', interest:'lesen', price:22, range:'15–30 €', blurb:'Hübsches Detail fürs Bücherregal.', q:'buchstütze design metall'},
+  {name:'E-Reader, Einsteigermodell', interest:'lesen', price:90, range:'70–120 €', blurb:'Für alle, die viel unterwegs lesen.', q:'e-reader einsteiger'},
+  {name:'Literatur-Zitate-Box', interest:'lesen', price:18, range:'12–25 €', blurb:'Täglicher kleiner Lese-Impuls zum Durchblättern.', q:'zitate box literatur geschenk'},
+  {name:'Buchhülle / Schutzcover', interest:'lesen', price:15, range:'10–20 €', blurb:'Schützt das aktuelle Lieblingsbuch unterwegs.', q:'buchhülle schutzcover'},
+  {name:'Abo für ein Literatur-Magazin', interest:'lesen', price:25, range:'18–35 €', blurb:'Für Vielleser, die am Puls der Buchwelt bleiben wollen.', q:'literatur magazin abo geschenk'},
+  {name:'Schlaf-Kopfhörer für Hörbücher', interest:'lesen', price:28, range:'20–38 €', blurb:'Zum Einschlafen Hörbücher hören, ohne zu stören.', q:'schlafkopfhörer hörbuch'},
+  {name:'Hochwertiges Schreibset (Füller)', interest:'lesen', price:35, range:'25–48 €', blurb:'Klassisches Geschenk für Buch- und Schreibliebhaber.', q:'füller geschenkset hochwertig'},
 
   // Beauty
   {name:'Naturkosmetik-Pflegeset', interest:'beauty', price:32, range:'22–45 €', blurb:'Kleine Auszeit zum Verschenken, meist gut riechend verpackt.', q:'naturkosmetik pflegeset geschenk'},
@@ -445,6 +477,13 @@ const ITEMS = [
   {name:'Duftkerzen-Set', interest:'beauty', price:22, range:'15–30 €', blurb:'Schafft sofort Atmosphäre – kaum ein Fehlkauf.', q:'duftkerzen set geschenk'},
   {name:'Badezusatz-Set', interest:'beauty', price:20, range:'14–28 €', blurb:'Für den entspannten Abend nach einem langen Tag.', q:'badezusatz geschenkset'},
   {name:'Elektrische Gesichtsbürste', interest:'beauty', price:40, range:'30–55 €', blurb:'Kleines Upgrade für die tägliche Pflegeroutine.', q:'elektrische gesichtsreinigungsbürste'},
+  {name:'Haarstyling-Set, kompakt', interest:'beauty', price:40, range:'28–55 €', blurb:'Für die tägliche Styling-Routine unterwegs.', q:'haarstyling set reise kompakt'},
+  {name:'Handcreme-Geschenkset', interest:'beauty', price:18, range:'12–25 €', blurb:'Kleine, aber beliebte Alltagsaufmerksamkeit.', q:'handcreme geschenkset'},
+  {name:'Nagelpflege-Set, hochwertig', interest:'beauty', price:24, range:'16–32 €', blurb:'Praktisch für die Maniküre zu Hause.', q:'nagelpflegeset hochwertig'},
+  {name:'Parfum-Probierset (Miniaturen)', interest:'beauty', price:30, range:'20–42 €', blurb:'Für alle, die gerne neue Düfte entdecken.', q:'parfum probierset miniaturen'},
+  {name:'Wärme-/Kältemaske für die Augen', interest:'beauty', price:16, range:'10–22 €', blurb:'Kleine Entspannung nach einem langen Tag.', q:'augenmaske wärme kälte'},
+  {name:'Make-up-Spiegel mit Beleuchtung', interest:'beauty', price:35, range:'25–48 €', blurb:'Praktisches Upgrade für die Morgenroutine.', q:'kosmetikspiegel beleuchtet'},
+  {name:'Wellness-Gutschein (Massage/Spa)', interest:'beauty', price:50, range:'frei wählbar', blurb:'Eine echte Auszeit zum Verschenken.', q:'wellness gutschein spa'},
 
   // Gaming
   {name:'Controller-Ladestation', interest:'gaming', price:22, range:'15–30 €', blurb:'Praktisch für alle mit mehreren Controllern.', q:'controller ladestation dual'},
@@ -452,6 +491,13 @@ const ITEMS = [
   {name:'Guthabenkarte für Spiele-Store', interest:'gaming', price:25, range:'frei wählbar', blurb:'Immer richtig, wenn der genaue Spielewunsch unklar ist.', q:'guthabenkarte playstation xbox steam'},
   {name:'Ergonomisches Mauspad, groß', interest:'gaming', price:16, range:'10–22 €', blurb:'Kleines Upgrade für den Schreibtisch, sofort spürbar.', q:'gaming mauspad xxl'},
   {name:'Ambient-RGB-Lichtleiste', interest:'gaming', price:28, range:'20–38 €', blurb:'Stimmungsvolles Setup-Upgrade hinter dem Monitor.', q:'rgb lichtleiste gaming setup'},
+  {name:'Gaming-Stuhl-Kissen-Set', interest:'gaming', price:25, range:'18–35 €', blurb:'Mehr Komfort für lange Gaming-Sessions.', q:'gaming stuhl kissen set'},
+  {name:'Retro-Mini-Konsole', interest:'gaming', price:55, range:'40–75 €', blurb:'Nostalgie pur für Fans klassischer Spiele.', q:'retro mini konsole'},
+  {name:'Blendfreie Monitorleuchte', interest:'gaming', price:30, range:'22–40 €', blurb:'Schont die Augen bei langen Sessions.', q:'monitorleuchte blendfrei'},
+  {name:'Gaming-Tastatur, Einsteigerklasse', interest:'gaming', price:50, range:'38–68 €', blurb:'Spürbares Upgrade gegenüber Standard-Tastaturen.', q:'gaming tastatur einsteiger'},
+  {name:'Sammelkarten-Booster-Set', interest:'gaming', price:15, range:'10–22 €', blurb:'Kleine Freude für Sammler beliebter Kartenspiele.', q:'sammelkarten booster set'},
+  {name:'Standfuß für Controller/Headset', interest:'gaming', price:18, range:'12–25 €', blurb:'Ordnung auf dem Gaming-Schreibtisch.', q:'standfuß controller headset'},
+  {name:'Guthabenkarte für neue Spiele', interest:'gaming', price:30, range:'frei wählbar', blurb:'Flexibel einlösbar, passt praktisch immer.', q:'guthabenkarte spiele store'},
 
   // Reisen
   {name:'Kompressions-Packwürfel-Set', interest:'reisen', price:24, range:'18–32 €', blurb:'Macht jeden Koffer organisierter – Vielreisende lieben es.', q:'packwürfel set reise'},
@@ -459,6 +505,13 @@ const ITEMS = [
   {name:'Nackenkissen, formstabil', interest:'reisen', price:18, range:'12–25 €', blurb:'Für entspanntes Schlafen im Zug, Bus oder Flugzeug.', q:'reise nackenkissen ergonomisch'},
   {name:'Wasserdichte Handy-Hülle', interest:'reisen', price:14, range:'9–18 €', blurb:'Kleines Detail, das auf jedem Trip nützlich ist.', q:'wasserdichte handyhülle strand'},
   {name:'Faltbarer Daypack', interest:'reisen', price:26, range:'20–35 €', blurb:'Passt zusammengefaltet in jeden Koffer, super leicht.', q:'faltbarer rucksack reise leicht'},
+  {name:'Universal-Reiseadapter', interest:'reisen', price:16, range:'10–22 €', blurb:'Unverzichtbar für Reisen ins Ausland.', q:'universal reiseadapter'},
+  {name:'Digitale Gepäckwaage', interest:'reisen', price:14, range:'9–18 €', blurb:'Vermeidet Überraschungen am Check-in-Schalter.', q:'digitale gepäckwaage'},
+  {name:'Hochwertiges Reisetagebuch', interest:'reisen', price:20, range:'14–28 €', blurb:'Für alle, die Reiseerinnerungen festhalten möchten.', q:'reisetagebuch hochwertig'},
+  {name:'Schnelltrocknendes Reisehandtuch', interest:'reisen', price:18, range:'12–25 €', blurb:'Praktisch für Rucksackreisen und Outdoor-Trips.', q:'reisehandtuch schnelltrocknend'},
+  {name:'Reise-Nähset, kompakt', interest:'reisen', price:10, range:'6–14 €', blurb:'Kleine, nützliche Lösung für unterwegs.', q:'reise nähset kompakt'},
+  {name:'Mückenschutz-Set fürs Reisegepäck', interest:'reisen', price:15, range:'10–20 €', blurb:'Praktisch für warme oder tropische Reiseziele.', q:'mückenschutz set reise'},
+  {name:'Gutschein für Erlebnis oder Tagesausflug', interest:'reisen', price:60, range:'frei wählbar', blurb:'Ein echtes Erlebnis statt eines weiteren Gegenstands.', q:'erlebnisgutschein ausflug'},
 
   // Garten
   {name:'Zimmerpflanze mit Übertopf', interest:'garten', price:28, range:'18–40 €', blurb:'Lebendiges Geschenk, das sofort Freude macht.', q:'zimmerpflanze mit übertopf geschenk'},
@@ -466,6 +519,13 @@ const ITEMS = [
   {name:'Gartenhandschuhe, hochwertig', interest:'garten', price:16, range:'10–22 €', blurb:'Praktisch und trotzdem ein echtes Geschenk.', q:'gartenhandschuhe leder'},
   {name:'Pflanzen-Sprühflasche, Design', interest:'garten', price:15, range:'10–20 €', blurb:'Kleines, hübsches Alltagsobjekt für Pflanzenliebhaber.', q:'sprühflasche pflanzen design'},
   {name:'Vogelhäuschen zum Aufhängen', interest:'garten', price:22, range:'15–30 €', blurb:'Bringt Leben in jeden Garten oder Balkon.', q:'vogelhaus garten balkon'},
+  {name:'Insektenhotel, kompakt', interest:'garten', price:25, range:'18–34 €', blurb:'Unterstützt Bienen und andere Nützlinge im Garten.', q:'insektenhotel kompakt'},
+  {name:'Solarleuchten für den Garten (Set)', interest:'garten', price:22, range:'15–30 €', blurb:'Stimmungsvolle Beleuchtung ganz ohne Stromkosten.', q:'solarleuchten garten set'},
+  {name:'Gartenschere, hochwertig', interest:'garten', price:20, range:'14–28 €', blurb:'Praktisches Werkzeug für jeden Hobbygärtner.', q:'gartenschere hochwertig'},
+  {name:'Hochbeet-Starterset, klein', interest:'garten', price:45, range:'32–60 €', blurb:'Für alle, die eigenes Gemüse anbauen möchten.', q:'hochbeet starterset klein'},
+  {name:'Pflanzenlampe für drinnen', interest:'garten', price:30, range:'22–40 €', blurb:'Hilft Zimmerpflanzen auch im dunklen Winter.', q:'pflanzenlampe led drinnen'},
+  {name:'Dekorativer Regenmesser', interest:'garten', price:16, range:'10–22 €', blurb:'Kleine, charmante Ergänzung für jeden Garten.', q:'regenmesser dekorativ garten'},
+  {name:'Gartenbuch mit Pflanzideen', interest:'garten', price:18, range:'12–25 €', blurb:'Inspiration für die nächste Gartensaison.', q:'gartenbuch pflanzideen'},
 
   // Haustiere
   {name:'Interaktives Katzenspielzeug', interest:'haustier', price:16, range:'10–22 €', blurb:'Beschäftigt neugierige Katzen stundenlang.', q:'interaktives katzenspielzeug'},
@@ -473,6 +533,12 @@ const ITEMS = [
   {name:'Leckerli-Automat mit Kamera', interest:'haustier', price:60, range:'45–80 €', blurb:'Für Haustierbesitzer, die auch von unterwegs mitfühlen.', q:'leckerli automat kamera haustier'},
   {name:'Hochwertige Hundeleine', interest:'haustier', price:22, range:'16–30 €', blurb:'Langlebig und alltagstauglich – kommt immer gut an.', q:'hochwertige hundeleine verstellbar'},
   {name:'Katzenbaum, kompakt', interest:'haustier', price:55, range:'40–75 €', blurb:'Platzsparend für kleinere Wohnungen, Katzen lieben es.', q:'katzenbaum kompakt klein'},
+  {name:'Hundepullover für den Winter', interest:'haustier', price:22, range:'15–30 €', blurb:'Praktisch für kleine oder kurzhaarige Hunde.', q:'hundepullover winter'},
+  {name:'Katzengras-Set', interest:'haustier', price:10, range:'6–14 €', blurb:'Gesunde Beschäftigung für Wohnungskatzen.', q:'katzengras set'},
+  {name:'Hunde-Rucksacktasche für Ausflüge', interest:'haustier', price:35, range:'25–48 €', blurb:'Praktisch für Wanderungen mit kleinen Hunden.', q:'hunderucksack tragetasche ausflug'},
+  {name:'Automatischer Futterspender', interest:'haustier', price:48, range:'35–65 €', blurb:'Praktisch für regelmäßige Fütterungszeiten.', q:'automatischer futterspender haustier'},
+  {name:'Hundetransportdecke fürs Auto', interest:'haustier', price:25, range:'18–34 €', blurb:'Schützt die Rückbank und bietet Komfort.', q:'hundedecke auto transport'},
+  {name:'Personalisiertes Halsband', interest:'haustier', price:18, range:'12–25 €', blurb:'Kleine, persönliche Note fürs Haustier.', q:'personalisiertes halsband haustier'},
 
   // Spielzeug/Kinder
   {name:'Magnetisches Bauklötze-Set', interest:'spielzeug', price:35, range:'25–50 €', blurb:'Fördert Kreativität, bei Kindern sehr beliebt.', q:'magnetische bauklötze set kinder'},
@@ -480,6 +546,97 @@ const ITEMS = [
   {name:'Kreativ-Set zum Malen/Basteln', interest:'spielzeug', price:20, range:'14–28 €', blurb:'Beschäftigt und fördert die Fantasie.', q:'bastelset kinder kreativ'},
   {name:'Wissenschafts-Experimentierkasten', interest:'spielzeug', price:28, range:'20–38 €', blurb:'Lernen und Spielen in einem – für neugierige Kinder.', q:'experimentierkasten kinder'},
   {name:'Plüschtier, hochwertig verarbeitet', interest:'spielzeug', price:22, range:'15–30 €', blurb:'Klassiker, der selten danebengeht.', q:'hochwertiges plüschtier kinder'},
+  {name:'Lautstärkebegrenzte Kinderkopfhörer', interest:'spielzeug', price:25, range:'18–34 €', blurb:'Sicher fürs Gehör, bei Eltern sehr beliebt.', q:'kinderkopfhörer lautstärkebegrenzt'},
+  {name:'Rollenspiel-Set (Arzt/Koch etc.)', interest:'spielzeug', price:22, range:'15–30 €', blurb:'Fördert Fantasie und soziales Spielen.', q:'rollenspiel set kinder'},
+  {name:'Kinder-Lernuhr mit Spielfunktion', interest:'spielzeug', price:20, range:'14–28 €', blurb:'Verbindet Zeitlernen mit spielerischem Spaß.', q:'kinder lernuhr spiel'},
+  {name:'Bewegungsspiel für drinnen', interest:'spielzeug', price:28, range:'20–38 €', blurb:'Bringt Kinder auch bei schlechtem Wetter in Bewegung.', q:'bewegungsspiel kinder drinnen'},
+  {name:'Kindgerechtes Mikroskop-Set', interest:'spielzeug', price:30, range:'22–40 €', blurb:'Fördert Neugier an Natur und Wissenschaft.', q:'mikroskop set kinder'},
+  {name:'Stapel- und Sortierspielzeug', interest:'spielzeug', price:16, range:'10–22 €', blurb:'Fördert motorische Fähigkeiten schon im Kleinkindalter.', q:'stapelspielzeug kleinkind'},
+  {name:'Kinderbuch mit Audiofunktion', interest:'spielzeug', price:20, range:'14–28 €', blurb:'Verbindet Vorlesen mit interaktivem Hören.', q:'kinderbuch mit audiofunktion'},
+
+  // Mode & Accessoires
+  {name:'Kaschmir-Schal', interest:'mode', price:45, range:'32–60 €', blurb:'Edles Accessoire für die kalte Jahreszeit.', q:'kaschmir schal'},
+  {name:'Lederarmband, schlicht', interest:'mode', price:25, range:'18–34 €', blurb:'Zeitloses Accessoire für jeden Stil.', q:'lederarmband herren damen schlicht'},
+  {name:'Wollmütze, hochwertig', interest:'mode', price:22, range:'15–30 €', blurb:'Praktisch und warm für den Winter.', q:'wollmütze hochwertig'},
+  {name:'Sonnenbrille, klassisches Design', interest:'mode', price:35, range:'25–48 €', blurb:'Alltagstauglich und stilvoll das ganze Jahr.', q:'sonnenbrille klassisch unisex'},
+  {name:'Geldbörse aus echtem Leder', interest:'mode', price:40, range:'28–55 €', blurb:'Langlebiges Alltagsobjekt mit gutem Tragegefühl.', q:'geldbörse leder'},
+  {name:'Gefütterte Handschuhe', interest:'mode', price:28, range:'20–38 €', blurb:'Warme Begleiter für kalte Wintertage.', q:'gefütterte handschuhe winter'},
+  {name:'Statement-Ohrringe', interest:'mode', price:20, range:'14–28 €', blurb:'Kleines Highlight für jedes Outfit.', q:'statement ohrringe'},
+  {name:'Gürtel, hochwertig verarbeitet', interest:'mode', price:30, range:'22–40 €', blurb:'Vielseitig kombinierbar, lange haltbar.', q:'ledergürtel hochwertig'},
+  {name:'Seidentuch', interest:'mode', price:25, range:'18–34 €', blurb:'Elegantes Accessoire für viele Anlässe.', q:'seidentuch damen'},
+  {name:'Originelles Socken-Abo', interest:'mode', price:24, range:'18–32 €', blurb:'Überraschend beliebtes, nützliches Geschenk.', q:'socken abo geschenk'},
+  {name:'Kompakter Schmuck-Organizer', interest:'mode', price:22, range:'15–30 €', blurb:'Praktische Ordnung für Ketten und Ringe.', q:'schmuck organizer kompakt'},
+  {name:'Windfester Regenschirm', interest:'mode', price:20, range:'14–28 €', blurb:'Alltagstauglich und oft unterschätzt als Geschenk.', q:'regenschirm windfest'},
+
+  // Musik & Audio
+  {name:'Vinyl-Schallplatte, Klassiker', interest:'musik', price:25, range:'18–34 €', blurb:'Für Musikliebhaber mit eigenem Plattenspieler.', q:'vinyl schallplatte klassiker'},
+  {name:'Ukulele, Einsteigermodell', interest:'musik', price:45, range:'32–60 €', blurb:'Leicht zu lernen, macht von Anfang an Spaß.', q:'ukulele einsteiger'},
+  {name:'Mundharmonika', interest:'musik', price:18, range:'12–25 €', blurb:'Kompaktes Instrument, ideal für unterwegs.', q:'mundharmonika einsteiger'},
+  {name:'Plattenspieler-Reinigungsset', interest:'musik', price:20, range:'14–28 €', blurb:'Praktisch für alle, die Vinyl sammeln.', q:'plattenspieler reinigungsset'},
+  {name:'Klappbarer Notenständer', interest:'musik', price:25, range:'18–34 €', blurb:'Nützlich für alle, die regelmäßig üben.', q:'notenständer klappbar'},
+  {name:'Bluetooth-Mini-Verstärker', interest:'musik', price:35, range:'25–48 €', blurb:'Für spontane Jam-Sessions zu Hause.', q:'bluetooth mini verstärker'},
+  {name:'Musik-Streaming-Gutschein', interest:'musik', price:25, range:'frei wählbar', blurb:'Flexibel einlösbar, passt zu jedem Musikgeschmack.', q:'musik streaming gutschein'},
+  {name:'Kompaktes Gitarrenstimmgerät', interest:'musik', price:15, range:'10–20 €', blurb:'Praktisches Zubehör für jeden Gitarristen.', q:'gitarrenstimmgerät kompakt'},
+  {name:'Design-Kopfhörerständer', interest:'musik', price:20, range:'14–28 €', blurb:'Ordentliches Detail für den Schreibtisch.', q:'kopfhörerständer design'},
+  {name:'Percussion-Shaker-Set', interest:'musik', price:18, range:'12–25 €', blurb:'Spaßiges Einsteiger-Rhythmusinstrument.', q:'percussion shaker set'},
+  {name:'Personalisierbarer Songtext-Rahmen', interest:'musik', price:30, range:'22–40 €', blurb:'Persönliches Geschenk für echte Musikfans.', q:'songtext bild rahmen personalisiert'},
+  {name:'Plattenspieler, Einsteigermodell', interest:'musik', price:90, range:'70–120 €', blurb:'Für alle, die neu in die Vinyl-Welt einsteigen möchten.', q:'plattenspieler einsteiger'},
+
+  // Wohnen & Deko
+  {name:'Duftkerze im Designglas', interest:'wohnen', price:20, range:'14–28 €', blurb:'Schafft sofort Atmosphäre in jedem Raum.', q:'duftkerze design geschenk'},
+  {name:'Weiche Kuscheldecke', interest:'wohnen', price:30, range:'22–40 €', blurb:'Gemütliches Must-have für die kalte Jahreszeit.', q:'kuscheldecke weich xxl'},
+  {name:'Bilderrahmen-Set, verschiedene Größen', interest:'wohnen', price:25, range:'18–34 €', blurb:'Für Erinnerungsfotos und persönliche Wanddeko.', q:'bilderrahmen set verschiedene größen'},
+  {name:'Dekokissen mit Spruch', interest:'wohnen', price:18, range:'12–25 €', blurb:'Kleine, persönliche Note fürs Sofa.', q:'dekokissen spruch'},
+  {name:'LED-Lichterkette für drinnen', interest:'wohnen', price:16, range:'10–22 €', blurb:'Stimmungsvolle Beleuchtung, einfach aufgehängt.', q:'led lichterkette innen deko'},
+  {name:'Diffuser für ätherische Öle', interest:'wohnen', price:28, range:'20–38 €', blurb:'Beliebt für Entspannung und Wohlfühlatmosphäre.', q:'aroma diffuser ätherische öle'},
+  {name:'Wanduhr, modernes Design', interest:'wohnen', price:32, range:'22–45 €', blurb:'Funktionales Element mit optischem Mehrwert.', q:'wanduhr modern design'},
+  {name:'Handgefertigt wirkende Vase', interest:'wohnen', price:24, range:'16–32 €', blurb:'Vielseitig einsetzbares Dekostück für jeden Raum.', q:'keramik vase handgefertigt'},
+  {name:'Teelichthalter-Set', interest:'wohnen', price:16, range:'10–22 €', blurb:'Kleines, aber wirkungsvolles Deko-Detail.', q:'teelichthalter set'},
+  {name:'Garderobenhaken, Design', interest:'wohnen', price:18, range:'12–25 €', blurb:'Praktisch und dekorativ im Eingangsbereich.', q:'garderobenhaken design'},
+  {name:'Hochwertiger Tischläufer', interest:'wohnen', price:22, range:'15–30 €', blurb:'Wertet den Esstisch optisch spürbar auf.', q:'tischläufer hochwertig'},
+  {name:'Smarter Duft- und Musiklautsprecher', interest:'wohnen', price:55, range:'40–75 €', blurb:'Verbindet Duft und Musik in einem Gerät.', q:'smart diffuser lautsprecher'},
+
+  // Auto & Unterwegs
+  {name:'Kfz-Ladegerät mit mehreren USB-Ports', interest:'auto', price:18, range:'12–25 €', blurb:'Praktisch für längere Autofahrten mit mehreren Geräten.', q:'kfz ladegerät mehrere usb'},
+  {name:'Mikrofaser-Reinigungsset fürs Auto', interest:'auto', price:20, range:'14–28 €', blurb:'Hält das Auto innen wie außen sauber.', q:'autopflege reinigungsset mikrofaser'},
+  {name:'Kofferraum-Organizer', interest:'auto', price:25, range:'18–34 €', blurb:'Bringt Ordnung ins Chaos im Kofferraum.', q:'kofferraum organizer auto'},
+  {name:'Eiskratzer mit Handschuh', interest:'auto', price:12, range:'8–16 €', blurb:'Praktisches Winter-Must-have fürs Auto.', q:'eiskratzer handschuh'},
+  {name:'Handyhalterung fürs Auto', interest:'auto', price:18, range:'12–25 €', blurb:'Sicher und praktisch für Navigation unterwegs.', q:'handyhalterung auto'},
+  {name:'Digitaler Reifendruckmesser', interest:'auto', price:16, range:'10–22 €', blurb:'Nützliches Tool für die regelmäßige Fahrzeugpflege.', q:'reifendruckmesser digital'},
+  {name:'Nachrüstbare Sitzheizung', interest:'auto', price:35, range:'25–48 €', blurb:'Komfort-Upgrade für kalte Autofahrten.', q:'sitzheizung nachrüstbar'},
+  {name:'Hochwertiges Starthilfekabel', interest:'auto', price:25, range:'18–34 €', blurb:'Praktisch für den Ernstfall unterwegs.', q:'starthilfekabel hochwertig'},
+  {name:'Kompaktes Auto-Werkzeugset', interest:'auto', price:40, range:'28–55 €', blurb:'Vielseitig einsetzbar für kleine Reparaturen.', q:'autowerkzeugset kompakt'},
+  {name:'Tragbarer Luftkompressor', interest:'auto', price:45, range:'32–60 €', blurb:'Praktisch für Auto, Fahrrad und mehr.', q:'tragbarer luftkompressor auto'},
+  {name:'Dashcam, Einsteigermodell', interest:'auto', price:60, range:'45–80 €', blurb:'Zusätzliche Sicherheit im Straßenverkehr.', q:'dashcam einsteiger'},
+  {name:'Kleiner Auto-Mülleimer', interest:'auto', price:14, range:'9–18 €', blurb:'Hält das Auto spürbar aufgeräumter.', q:'auto mülleimer klein'},
+
+  // DIY & Kreativ
+  {name:'Aquarellfarben-Set, hochwertig', interest:'diy', price:28, range:'20–38 €', blurb:'Für alle, die gerne malen oder es lernen möchten.', q:'aquarellfarben set hochwertig'},
+  {name:'Strickset für Anfänger', interest:'diy', price:22, range:'15–30 €', blurb:'Entspannendes Hobby mit sichtbarem Ergebnis.', q:'strickset anfänger geschenk'},
+  {name:'Töpferset für zu Hause', interest:'diy', price:35, range:'25–48 €', blurb:'Kreatives Hobby zum einfachen Ausprobieren.', q:'töpferset für zuhause'},
+  {name:'Kalligraphie-Set', interest:'diy', price:20, range:'14–28 €', blurb:'Für alle mit Interesse an schöner Handschrift.', q:'kalligraphie set anfänger'},
+  {name:'Komplettes Nähset', interest:'diy', price:32, range:'22–45 €', blurb:'Praktisch für kleine Reparaturen und eigene Projekte.', q:'nähset komplett'},
+  {name:'Diamond-Painting-Set', interest:'diy', price:18, range:'12–25 €', blurb:'Entspannendes, meditatives Hobby für zwischendurch.', q:'diamond painting set'},
+  {name:'Kerzen-Gieß-Set', interest:'diy', price:25, range:'18–34 €', blurb:'Eigene Duftkerzen ganz einfach selbst herstellen.', q:'kerzen gießset diy'},
+  {name:'Holzschnitzset für Einsteiger', interest:'diy', price:30, range:'22–40 €', blurb:'Handwerkliches Hobby mit Geduld und echtem Ergebnis.', q:'holzschnitzset einsteiger'},
+  {name:'Modellbausatz (Schiff/Flugzeug)', interest:'diy', price:35, range:'25–48 €', blurb:'Konzentriertes Hobby für ruhige Stunden.', q:'modellbausatz holz schiff'},
+  {name:'Makramee-Set', interest:'diy', price:20, range:'14–28 €', blurb:'Trendiges DIY-Hobby für alle Deko-Fans.', q:'makramee set anfänger'},
+  {name:'Seifen-Gieß-Set', interest:'diy', price:22, range:'15–30 €', blurb:'Eigene Seifen kreativ und einfach selbst herstellen.', q:'seifen gießset diy'},
+  {name:'Scrapbooking-Set', interest:'diy', price:25, range:'18–34 €', blurb:'Für alle, die Erinnerungen kreativ festhalten möchten.', q:'scrapbooking set'},
+
+  // Büro & Schreibtisch
+  {name:'Hochwertiges Notizbuch, liniert', interest:'buero', price:16, range:'10–22 €', blurb:'Zeitloses Geschenk für den Schreibtisch.', q:'hochwertiges notizbuch liniert'},
+  {name:'Schreibtisch-Organizer', interest:'buero', price:25, range:'18–34 €', blurb:'Bringt Ordnung in Stifte und Kleinkram.', q:'schreibtisch organizer'},
+  {name:'Füllfederhalter, Einsteigerklasse', interest:'buero', price:30, range:'22–40 €', blurb:'Macht Schreiben wieder zu einem kleinen Ritual.', q:'füllfederhalter einsteiger'},
+  {name:'Mauspad mit Handgelenkstütze', interest:'buero', price:18, range:'12–25 €', blurb:'Ergonomisches Detail für den Arbeitsplatz.', q:'mauspad handgelenkstütze ergonomisch'},
+  {name:'Monitorständer aus Holz', interest:'buero', price:35, range:'25–48 €', blurb:'Verbessert Haltung und Schreibtischordnung zugleich.', q:'monitorständer holz'},
+  {name:'Kleiner Pflanzentopf fürs Büro', interest:'buero', price:16, range:'10–22 €', blurb:'Grüne Auflockerung für jeden Arbeitsplatz.', q:'pflanzentopf büro klein'},
+  {name:'Hochwertiges Kugelschreiber-Set', interest:'buero', price:22, range:'15–30 €', blurb:'Praktisch und wird garantiert gebraucht.', q:'kugelschreiber set hochwertig'},
+  {name:'Kabel-Organizer-Set', interest:'buero', price:14, range:'9–18 €', blurb:'Schafft spürbar mehr Ordnung am Schreibtisch.', q:'kabel organizer set'},
+  {name:'Thermosbecher für den Schreibtisch', interest:'buero', price:20, range:'14–28 €', blurb:'Hält Kaffee oder Tee auch im Meeting lange warm.', q:'thermosbecher büro'},
+  {name:'Kleines Whiteboard', interest:'buero', price:25, range:'18–34 €', blurb:'Praktisch für schnelle Notizen und To-dos.', q:'whiteboard klein büro'},
+  {name:'Verstellbarer Laptop-Ständer', interest:'buero', price:32, range:'22–45 €', blurb:'Ergonomisches Upgrade fürs Homeoffice.', q:'laptop ständer verstellbar'},
+  {name:'Hochwertiges Terminplaner-Buch', interest:'buero', price:20, range:'14–28 €', blurb:'Klassiker für alle, die gern analog planen.', q:'terminplaner buch kalender'},
 ];
 
 const AMAZON_TAG = 'geschenkeko02-21';
@@ -530,7 +687,7 @@ function renderResults(){
 
   count.textContent = `${matches.length} Idee${matches.length===1?'':'n'}`;
 
-  matches.slice(0, 12).forEach(item => {
+  matches.slice(0, 18).forEach(item => {
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
